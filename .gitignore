@@ -1,0 +1,4 @@
+/build/
+*.lock
+/lean/.lake/
+__pycache__/

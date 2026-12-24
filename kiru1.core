@@ -1,0 +1,131 @@
+CAPI=2:
+name: "kiru1:ip:kiru1:0.1.0"
+description: "kiru1 RV32E core"
+
+filesets:
+  rtl:
+    files:
+      - rtl/kiru1_pkg.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_buffer_controller.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_operand_buffer.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_operand_scheduler.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_regfile.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_operand_unit.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1.sv:
+          file_type: systemVerilogSource
+
+  cocotb:
+    files:
+      - cocotb/test_kiru1.py:
+          copyto: test_kiru1.py
+      - cocotb/test_operand_unit.py:
+          copyto: test_operand_unit.py
+
+  tb:
+    depend:
+      - kiru1:third_party:uvm:2020.3.1
+    files:
+      - tb/kiru1_if.sv:
+          file_type: systemVerilogSource
+      - tb/kiru1_uvm_pkg.sv:
+          file_type: systemVerilogSource
+      - tb/kiru1_item.sv:
+          is_include_file: true
+      - tb/kiru1_driver.sv:
+          is_include_file: true
+      - tb/kiru1_monitor.sv:
+          is_include_file: true
+      - tb/kiru1_agent.sv:
+          is_include_file: true
+      - tb/kiru1_scoreboard.sv:
+          is_include_file: true
+      - tb/kiru1_env.sv:
+          is_include_file: true
+      - tb/kiru1_seq.sv:
+          is_include_file: true
+      - tb/kiru1_tests.sv:
+          is_include_file: true
+      - tb/tb_top.sv:
+          file_type: systemVerilogSource
+
+parameters:
+  UVM_HDL_NO_DPI:
+    datatype: bool
+    paramtype: vlogdefine
+    default: true
+  UVM_CMDLINE_NO_DPI:
+    datatype: bool
+    paramtype: vlogdefine
+    default: true
+  UVM_REGEX_NO_DPI:
+    datatype: bool
+    paramtype: vlogdefine
+    default: true
+  UVM_TESTNAME:
+    datatype: str
+    paramtype: plusarg
+    default: kiru1_smoke_test
+
+targets:
+  default:
+    filesets: [rtl]
+
+  lint:
+    default_tool: verilator
+    filesets: [rtl]
+    toplevel: kiru1
+    tools:
+      verilator:
+        mode: lint-only
+        verilator_options:
+          - --lint-only
+          - -Wall
+          - -Wno-fatal
+
+  cocotb:
+    flow: sim
+    filesets: [rtl, cocotb]
+    toplevel: kiru1
+    flow_options:
+      tool: verilator
+      cocotb_module: test_kiru1
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  tb_operand_unit:
+    flow: sim
+    filesets: [rtl, cocotb]
+    toplevel: kiru1_operand_unit
+    flow_options:
+      tool: verilator
+      cocotb_module: test_operand_unit
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  sim:
+    default_tool: verilator
+    filesets: [rtl, tb]
+    toplevel: tb_top
+    parameters:
+      - UVM_HDL_NO_DPI
+      - UVM_CMDLINE_NO_DPI
+      - UVM_REGEX_NO_DPI
+      - UVM_TESTNAME
+    tools:
+      verilator:
+        mode: binary
+        verilator_options:
+          - --timing
+          - -Wno-fatal
+          - -j
+          - "4"
+        run_options:
+          - +UVM_NO_RELNOTES

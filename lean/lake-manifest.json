@@ -1,0 +1,15 @@
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/hkust-zhiyao/LeanHardware",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "eeb562f8443da693dda0511b36f0bfd155055aa1",
+   "name": "LeanHardware",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "eeb562f8443da693dda0511b36f0bfd155055aa1",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "kiru1",
+ "lakeDir": ".lake"}

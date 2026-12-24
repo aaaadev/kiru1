@@ -1,0 +1,11 @@
+name = "kiru1"
+defaultTargets = ["Kiru1"]
+
+[[require]]
+name = "LeanHardware"
+git = "https://github.com/hkust-zhiyao/LeanHardware"
+rev = "eeb562f8443da693dda0511b36f0bfd155055aa1"
+
+[[lean_lib]]
+name = "Kiru1"
+globs = ["Kiru1", "Kiru1.+"]
