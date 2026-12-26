@@ -2,6 +2,8 @@
 
 <img src="./core.png" width="30%" style="max-width: 100px; min-width: 50px;">
 
+![KIRU1](./kiru1.png)
+
 A minimal, customizable RV32E core with high efficiency.
 
 Supports Xilinx, Altera FPGAs and IHP130 PDK.
@@ -21,10 +23,27 @@ fusesoc run --target=lint kiru1
 
 ## UVM
 ```bash
-fusesoc run --target=sim kiru --UVM_TESTNAME=kiru1_smoke_test
+fusesoc run --target=sim kiru1 --UVM_TESTNAME=kiru1_smoke_test
 ```
 
 ## Cocotb
+```bash
+fusesoc run --target=tb_regfile kiru1
 ```
-fusesoc run --target=tb_operand_unit kiru1:ip:kiru1:0.1.0
+### SRAM - Altera
+```bash
+fusesoc run --target=tb_sram_altera kiru1
+```
+### SRAM - Xilinx
+```bash
+fusesoc run --target=tb_sram_xilinx kiru1
+```
+### SRAM - IHP130
+```bash
+fusesoc run --target=tb_sram_ihp130 kiru1
+```
+
+### Decoder
+```bash
+fusesoc run --target=tb_decoder kiru1
 ```

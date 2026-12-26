@@ -7,15 +7,19 @@ filesets:
     files:
       - rtl/kiru1_pkg.sv:
           file_type: systemVerilogSource
-      - rtl/kiru1_buffer_controller.sv:
-          file_type: systemVerilogSource
-      - rtl/kiru1_operand_buffer.sv:
-          file_type: systemVerilogSource
-      - rtl/kiru1_operand_scheduler.sv:
-          file_type: systemVerilogSource
       - rtl/kiru1_regfile.sv:
           file_type: systemVerilogSource
-      - rtl/kiru1_operand_unit.sv:
+      - rtl/kiru1_decoder.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_controller.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_alu.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_if_stage.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_imm_gen.sv:
+          file_type: systemVerilogSource
+      - rtl/kiru1_lsu.sv:
           file_type: systemVerilogSource
       - rtl/kiru1.sv:
           file_type: systemVerilogSource
@@ -24,8 +28,44 @@ filesets:
     files:
       - cocotb/test_kiru1.py:
           copyto: test_kiru1.py
-      - cocotb/test_operand_unit.py:
-          copyto: test_operand_unit.py
+      - cocotb/test_regfile.py:
+          copyto: test_regfile.py
+      - cocotb/test_sram_1rw.py:
+          copyto: test_sram_1rw.py
+      - cocotb/test_decoder.py:
+          copyto: test_decoder.py
+
+  altera:
+    files:
+      - rtl/target/altera/sram_1rw.sv:
+          file_type: systemVerilogSource
+
+  xilinx:
+    files:
+      - rtl/target/xilinx/sram_1rw.sv:
+          file_type: systemVerilogSource
+
+  ihp130:
+    files:
+      - rtl/target/ihp130/sram_1rw.sv:
+          file_type: systemVerilogSource
+
+  tb_arria10:
+    files:
+      - external/arria10/altsyncram.v:
+          file_type: systemVerilogSource
+
+  tb_ihp130:
+    files:
+      - external/ihp130/RM_IHPSG13_1P_core_behavioral_bm_bist.v:
+          file_type: systemVerilogSource
+      - external/ihp130/RM_IHPSG13_1P_512x32_c2_bm_bist.v:
+          file_type: systemVerilogSource
+
+  tb_ultrascale_plus:
+    files:
+      - external/ultrascale_plus/xpm_memory.sv:
+          file_type: systemVerilogSource
 
   tb:
     depend:
@@ -95,17 +135,73 @@ targets:
     flow_options:
       tool: verilator
       cocotb_module: test_kiru1
+      make_options:
+        - -j
       verilator_options:
         - --timing
         - -Wno-fatal
 
-  tb_operand_unit:
+  tb_regfile:
     flow: sim
     filesets: [rtl, cocotb]
-    toplevel: kiru1_operand_unit
+    toplevel: kiru1_regfile
     flow_options:
       tool: verilator
-      cocotb_module: test_operand_unit
+      cocotb_module: test_regfile
+      make_options:
+        - -j
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  tb_sram_altera:
+    flow: sim
+    filesets: [tb_arria10, rtl, cocotb, altera]
+    toplevel: sram_1rw
+    flow_options:
+      tool: verilator
+      cocotb_module: test_sram_1rw
+      make_options:
+        - -j
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  tb_sram_xilinx:
+    flow: sim
+    filesets: [tb_ultrascale_plus, rtl, cocotb, xilinx]
+    toplevel: sram_1rw
+    flow_options:
+      tool: verilator
+      cocotb_module: test_sram_1rw
+      make_options:
+        - -j
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  tb_sram_ihp130:
+    flow: sim
+    filesets: [tb_ihp130, rtl, cocotb, ihp130]
+    toplevel: sram_1rw
+    flow_options:
+      tool: verilator
+      cocotb_module: test_sram_1rw
+      make_options:
+        - -j
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  tb_decoder:
+    flow: sim
+    filesets: [rtl, cocotb]
+    toplevel: kiru1_decoder
+    flow_options:
+      tool: verilator
+      cocotb_module: test_decoder
+      make_options:
+        - -j
       verilator_options:
         - --timing
         - -Wno-fatal
