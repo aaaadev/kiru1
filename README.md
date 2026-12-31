@@ -47,3 +47,8 @@ fusesoc run --target=tb_sram_ihp130 kiru1
 ```bash
 fusesoc run --target=tb_decoder kiru1
 ```
+
+### ImmGen
+```bash
+fusesoc run --target=tb_imm_gen kiru1
+```

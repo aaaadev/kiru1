@@ -34,6 +34,8 @@ filesets:
           copyto: test_sram_1rw.py
       - cocotb/test_decoder.py:
           copyto: test_decoder.py
+      - cocotb/test_imm_gen.py:
+          copyto: test_imm_gen.py
 
   altera:
     files:
@@ -200,6 +202,19 @@ targets:
     flow_options:
       tool: verilator
       cocotb_module: test_decoder
+      make_options:
+        - -j
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+        
+  tb_imm_gen:
+    flow: sim
+    filesets: [rtl, cocotb]
+    toplevel: kiru1_imm_gen
+    flow_options:
+      tool: verilator
+      cocotb_module: test_imm_gen
       make_options:
         - -j
       verilator_options:
