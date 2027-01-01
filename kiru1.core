@@ -19,6 +19,8 @@ filesets:
           file_type: systemVerilogSource
       - rtl/kiru1_imm_gen.sv:
           file_type: systemVerilogSource
+      - rtl/kiru1_operand_mux.sv:
+          file_type: systemVerilogSource
       - rtl/kiru1_lsu.sv:
           file_type: systemVerilogSource
       - rtl/kiru1.sv:
@@ -36,6 +38,8 @@ filesets:
           copyto: test_decoder.py
       - cocotb/test_imm_gen.py:
           copyto: test_imm_gen.py
+      - cocotb/test_op_mux.py:
+          copyto: test_op_mux.py
 
   altera:
     files:
@@ -215,6 +219,19 @@ targets:
     flow_options:
       tool: verilator
       cocotb_module: test_imm_gen
+      make_options:
+        - -j
+      verilator_options:
+        - --timing
+        - -Wno-fatal
+
+  tb_op_mux:
+    flow: sim
+    filesets: [rtl, cocotb]
+    toplevel: kiru1_operand_mux
+    flow_options:
+      tool: verilator
+      cocotb_module: test_op_mux
       make_options:
         - -j
       verilator_options:

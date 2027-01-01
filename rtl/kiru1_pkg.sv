@@ -10,6 +10,18 @@ package kiru1_pkg;
   typedef logic [REG_ADDR_WIDTH-1:0] reg_addr_t;
   typedef logic [4:0] reg_field_t;
 
+    typedef enum logic [1:0] {
+    OP_A_RS1,
+    OP_A_PC,
+    OP_A_ZERO
+  } op_a_sel_t;
+
+  typedef enum logic [1:0] {
+    OP_B_RS2,
+    OP_B_IMM,
+    OP_B_FOUR
+  } op_b_sel_t;
+
   typedef enum logic [6:0] {
     OP_LOAD = 7'b0000011,
     OP_MISC_MEM = 7'b0001111,
@@ -36,17 +48,6 @@ package kiru1_pkg;
     ALU_SLT,
     ALU_SLTU
   } alu_op_t;
-
-  typedef enum logic [1:0] {
-    OP_A_RS1,
-    OP_A_PC,
-    OP_A_ZERO
-  } op_a_sel_t;
-
-  typedef enum logic {
-    OP_B_RS2,
-    OP_B_IMM
-  } op_b_sel_t;
 
   typedef enum logic [2:0] {
     IMM_I,

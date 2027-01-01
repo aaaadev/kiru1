@@ -52,3 +52,8 @@ fusesoc run --target=tb_decoder kiru1
 ```bash
 fusesoc run --target=tb_imm_gen kiru1
 ```
+
+### OpMux
+```bash
+fusesoc run --target=tb_op_mux kiru1
+```
